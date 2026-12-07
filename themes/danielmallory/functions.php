@@ -143,12 +143,12 @@ add_filter(
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
-// Tint browser chrome and restore saved (or OS-preferred) dark mode before first paint.
+// Tint browser chrome and restore a saved dark-mode choice before first paint (light by default).
 add_action(
 	'wp_head',
 	function () {
 		echo '<meta name="theme-color" content="#FFFFFF">' . "\n";
-		echo "<script>(function(){try{var s=localStorage.getItem('dm-scheme');var dark=s==='dark'||(!s&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark){document.documentElement.classList.add('dm-dark');var m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content','#0B0B0C');}}}catch(e){}})();</script>" . "\n";
+		echo "<script>(function(){try{if(localStorage.getItem('dm-scheme')==='dark'){document.documentElement.classList.add('dm-dark');var m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content','#0B0B0C');}}}catch(e){}})();</script>" . "\n";
 	},
 	1
 );
