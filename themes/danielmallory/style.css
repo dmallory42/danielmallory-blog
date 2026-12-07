@@ -3,7 +3,7 @@ Theme Name: Daniel Mallory
 Theme URI: https://danielmallory.blog
 Author: Daniel Mallory
 Description: Architectural minimalist block theme for danielmallory.blog.
-Version: 0.2.14
+Version: 0.2.15
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -16,6 +16,7 @@ Text Domain: danielmallory
 body {
 	min-height: 100vh;
 	min-height: 100svh;
+	overflow-x: clip;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
