@@ -1,15 +1,20 @@
-<!-- wp:group {"backgroundColor":"accent","style":{"spacing":{"padding":{"top":"0","bottom":"0"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group has-accent-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0"><!-- wp:spacer {"height":"8px"} -->
-<div style="height:8px" aria-hidden="true" class="wp-block-spacer"></div>
-<!-- /wp:spacer --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"2.25rem","bottom":"0.875rem"}},"border":{"bottom":{"color":"var:preset|color|ink","style":"solid","width":"1px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="border-bottom-color:var(--wp--preset--color--ink);border-bottom-style:solid;border-bottom-width:1px;padding-top:2.25rem;padding-bottom:0.875rem"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group"><!-- wp:site-title /-->
+<!-- wp:group {"className":"dm-topbar","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-topbar"><!-- wp:group {"className":"dm-topbar-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-topbar-inner"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:html -->
-<button class="dm-scheme-toggle" type="button" aria-pressed="false" aria-label="Switch between light and dark mode">&#9790;</button>
+<div class="dm-nav-wrap">
+	<nav aria-label="Primary">
+		<ul class="dm-nav">
+			<li><a href="/#writing">Writing</a></li>
+			<li><a href="/#projects">Projects</a></li>
+			<li><a href="/#about">About</a></li>
+		</ul>
+	</nav>
+	<div class="dm-scheme-toggle" role="group" aria-label="Color scheme">
+		<button class="dm-scheme-btn dm-scheme-light" type="button" data-scheme="light" aria-pressed="true">Light</button><span class="dm-scheme-sep" aria-hidden="true">/</span><button class="dm-scheme-btn dm-scheme-dark" type="button" data-scheme="dark" aria-pressed="false">Dark</button>
+	</div>
+</div>
 <!-- /wp:html --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

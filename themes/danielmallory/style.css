@@ -2,8 +2,8 @@
 Theme Name: Daniel Mallory
 Theme URI: https://danielmallory.blog
 Author: Daniel Mallory
-Description: Custom block theme for danielmallory.blog — a text-first personal site.
-Version: 0.1.0
+Description: Architectural minimalist block theme for danielmallory.blog.
+Version: 0.2.13
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -12,11 +12,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: danielmallory
 */
 
-/* Pin the footer to the bottom of short pages: the site wrapper becomes
-   a full-height column and main soaks up the slack. */
+/* Sticky footer layout */
 body {
 	min-height: 100vh;
 	min-height: 100svh;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 .wp-site-blocks {
@@ -30,249 +31,959 @@ body {
 	flex-grow: 1;
 }
 
-/* Links: ink text, accent underline — color swaps on hover. */
-a {
-	text-decoration-color: var(--wp--preset--color--accent);
-	text-decoration-thickness: 1.5px;
-	text-underline-offset: 3px;
-}
-
-a:hover {
-	text-decoration-color: currentColor;
-}
-
-/* Separators: flat accent band, no washed-out opacity. */
-.wp-block-separator {
-	opacity: 1;
-	border: none;
-	height: 3px;
-}
-
-/* Selecting text dips it in the accent. */
-::selection {
-	background: var(--wp--preset--color--accent);
-	color: var(--wp--preset--color--paper);
-}
-
-/* The masthead signs its name with an accent full stop. */
-.wp-block-site-title a::after {
-	content: ".";
-	color: var(--wp--preset--color--accent);
-}
-
-/* Code blocks: quiet card on paper. */
-.wp-block-code {
-	background: #F3F0E9;
-	border: 1px solid #E6E1D5;
-	border-radius: 4px;
-	padding: 1rem 1.25rem;
-	overflow-x: auto;
-}
-
-/* Inline code. */
-:not(pre) > code {
-	background: #F3F0E9;
-	border-radius: 3px;
-	padding: 0.1em 0.35em;
-	font-size: 0.9em;
-}
-
-/* Image captions: quiet, small, left-aligned with the text column. */
-figcaption {
-	color: var(--wp--preset--color--faded);
-	font-size: var(--wp--preset--font-size--small);
-	text-align: left;
-	margin-top: 0.5rem;
-}
-
-/* Project repo paths (added by the dm-blog plugin under project titles). */
-.dm-repo {
-	font-family: var(--wp--preset--font-family--mono);
-	font-size: var(--wp--preset--font-size--small);
-	margin: 0.125rem 0 0;
-}
-
-/* Album titles reserve two lines so artist names stay level across a row,
-   whether the title wraps or not. 2.3em is two lines at the 1.15 heading
-   line height. */
-.type-album .wp-block-post-title {
-	min-height: 2.3em;
-}
-
-/* Album artists (added by the dm-blog plugin under album titles). */
-.dm-artist {
-	color: var(--wp--preset--color--faded);
-	font-size: var(--wp--preset--font-size--medium-small);
-	margin: 0.125rem 0 0;
-}
-
-/* Post numbers (added by the dm-blog plugin inside the date block). */
-.dm-post-number {
-	color: var(--wp--preset--color--accent);
-	font-weight: 700;
-}
-
-/* Motion: gentle and brief. Content breathes in on arrival, links ease
-   between colors, and the footer's infinity floats — endlessly, of course. */
-main {
-	animation: dm-enter 0.45s ease-out both;
-}
-
-@keyframes dm-enter {
-	from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
-}
-
-a {
-	transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-.dm-infinity {
-	display: inline-block;
-	animation: dm-float 5s ease-in-out infinite;
-	cursor: pointer;
-}
-
-/* Asked directly, the infinity unfolds a note: the footer expands,
-   a spiral draws itself, and the question appears in handwriting. */
-.dm-note-reveal {
-	max-height: 0;
-	opacity: 0;
-	overflow: hidden;
-	text-align: center;
-	color: #FBFAF7;
-	transition: max-height 1.2s ease, opacity 0.5s ease;
-	/* The water darkens on the way down. */
-	background: linear-gradient(
-		to bottom,
-		var(--wp--preset--color--accent) 0%,
-		#045375 35%,
-		#033a52 60%,
-		#021d2b 85%,
-		#010f17 100%
-	);
-}
-
-.dm-note-reveal.is-open {
-	max-height: 700vh;
-	opacity: 1;
-	/* Swallow the footer band's bottom padding so the dark reaches the edge. */
-	margin-bottom: -1.5rem;
-}
-
-/* The note sits at the bottom of a long, empty descent. */
-.dm-spiral {
-	display: block;
-	width: 84px;
-	height: 84px;
-	margin: 600vh auto 0.25rem;
-	/* Fixed, not var(paper): the abyss is dark in both color schemes. */
-	color: #FBFAF7;
-}
-
-.dm-spiral path {
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-dasharray: 1;
-	stroke-dashoffset: 1;
-}
-
-/* Drawing starts only once the spiral scrolls into view. */
-.dm-spiral.is-drawn path {
-	stroke-dashoffset: 0;
-	transition: stroke-dashoffset 1.6s ease-in-out 0.2s;
-}
-
-.dm-spiral.is-drawn .dm-spiral-ticks {
-	transition: stroke-dashoffset 0.9s ease-out 1.5s;
-}
-
-.dm-note {
-	font-style: italic;
-	font-weight: 400;
-	font-size: 1.125rem;
-	font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
-	margin-bottom: 1rem;
-}
-
-@keyframes dm-float {
-	0%, 100% {
-		transform: translateY(0);
-	}
-	50% {
-		transform: translateY(-3px);
-	}
-}
-
-/* Dark mode: the same identity with the lights off. Light by default;
-   the masthead toggle adds .dm-dark on <html> and the four semantic
-   palette variables carry everything. */
+/* Color schemes: Pure White + Electric Cobalt (light), Obsidian + Electric Pink (dark) */
 :root {
 	color-scheme: light;
+	--dm-surface: #F7F7F7;
+	--dm-row-hover: rgba(0, 68, 255, 0.035);
 }
 
 :root.dm-dark {
 	color-scheme: dark;
+	--dm-surface: #141417;
+	--dm-row-hover: rgba(255, 77, 166, 0.06);
 }
 
 .dm-dark body {
-	--wp--preset--color--paper: #14120F;
-	--wp--preset--color--ink: #E9E5DD;
-	--wp--preset--color--accent: #3FA3CC;
-	--wp--preset--color--muted: #C3BCB1;
-	--wp--preset--color--faded: #9A948A;
+	--wp--preset--color--paper: #0B0B0C;
+	--wp--preset--color--ink: #F5F5F3;
+	--wp--preset--color--accent: #FF4DA6;
+	--wp--preset--color--muted: #D2D2D6;
+	--wp--preset--color--faded: #7E7E85;
+	--wp--preset--color--rule: #323238;
 }
 
-.dm-dark .wp-block-code {
-	background: #201D18;
-	border-color: #2E2A23;
+/* Selection */
+::selection {
+	background: var(--wp--preset--color--accent);
+	color: #FFFFFF;
 }
 
-.dm-dark :not(pre) > code {
-	background: #201D18;
+.dm-dark ::selection {
+	color: #0B0B0C;
 }
 
-/* The masthead's little switch: a moon in daylight, a sun in the dark. */
-.dm-scheme-toggle {
-	background: none;
-	border: none;
-	padding: 0.25rem;
-	font-size: 1.25rem;
+/* Base links */
+a {
+	text-decoration-color: var(--wp--preset--color--accent);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 3px;
+	transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+	color: var(--wp--preset--color--accent);
+	text-decoration-color: currentColor;
+}
+
+/* Top bar — full-bleed Swiss poster scale */
+.dm-topbar {
+	padding-top: 0.9rem;
+	padding-bottom: 0;
+}
+
+.dm-topbar-inner {
+	max-width: none;
+	margin: 0;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+}
+
+.dm-topbar-inner > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.dm-topbar .wp-block-site-title {
+	margin: 0;
 	line-height: 1;
-	color: inherit;
-	cursor: pointer;
+	white-space: nowrap;
+	font-size: clamp(1rem, 1.35vw, 1.375rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
 }
 
-.dm-scheme-toggle:hover {
+.dm-nav-wrap {
+	display: flex;
+	align-items: baseline;
+	gap: clamp(1.1rem, 2vw, 2rem);
+}
+
+.dm-nav {
+	display: flex;
+	align-items: baseline;
+	gap: clamp(1rem, 1.8vw, 1.75rem);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.dm-nav a {
+	font-size: clamp(0.95rem, 1.35vw, 1.375rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-nav a:hover {
 	color: var(--wp--preset--color--accent);
 }
 
-.dm-scheme-toggle:focus-visible {
+/* LIGHT / DARK independent buttons */
+.dm-scheme-toggle {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.25em;
+	font-size: clamp(0.95rem, 1.35vw, 1.375rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--faded);
+	white-space: nowrap;
+}
+
+.dm-scheme-btn {
+	background: none;
+	border: none;
+	padding: 0;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	color: var(--wp--preset--color--faded);
+	cursor: pointer;
+	transition: color 0.15s ease;
+}
+
+.dm-scheme-btn[aria-pressed="true"] {
+	color: var(--wp--preset--color--ink);
+	cursor: default;
+}
+
+.dm-dark .dm-scheme-dark[aria-pressed="true"] {
+	color: var(--wp--preset--color--accent);
+}
+
+.dm-scheme-btn[aria-pressed="false"]:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.dm-scheme-btn:focus-visible {
 	outline: 2px solid var(--wp--preset--color--accent);
-	outline-offset: 2px;
+	outline-offset: 4px;
+}
+
+/* Architectural container on front page & archives — full-bleed */
+.dm-shell {
+	max-width: none;
+	margin: 0;
+	width: 100%;
+}
+
+.dm-shell:not(.dm-article) {
+	padding-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.dm-shell > * {
+	margin-block-start: 0 !important;
+}
+
+/* Hero statement — monumental Swiss grotesque */
+.dm-hero {
+	padding: clamp(1.4rem, 2.6vw, 2.5rem) 0 clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.dm-hero h1 {
+	font-size: clamp(2.25rem, 5.15vw, 5.25rem);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	max-width: none;
+	margin: 0;
+}
+
+/* Index sections */
+.dm-section {
+	margin-top: clamp(1rem, 1.8vw, 1.65rem) !important;
+}
+
+.dm-section > .wp-block-query {
+	margin-block-start: 0 !important;
+}
+
+.dm-section-label {
+	font-size: clamp(1.05rem, 1.35vw, 1.375rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--ink);
+	margin: 0 0 0.35rem !important;
+	line-height: 1.15;
+}
+
+.dm-section-label .dm-section-slash {
+	color: var(--wp--preset--color--ink);
+	margin: 0 0.15em;
+}
+
+/* Tabular index rows (Writing & Building) — bold, dense, high-contrast */
+.dm-index-writing .wp-block-post-template,
+.dm-index-projects .wp-block-post-template {
+	list-style: none;
+	margin: 0 !important;
+	padding: 0;
+	border-top: 1px solid var(--wp--preset--color--rule);
+}
+
+.dm-index-writing .wp-block-post,
+.dm-index-projects .wp-block-post {
+	position: relative;
+	display: grid;
+	align-items: baseline;
+	margin: 0 !important;
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+	transition: background-color 0.12s ease;
+	cursor: pointer;
+}
+
+.dm-index-writing .wp-block-post > *,
+.dm-index-projects .wp-block-post > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+	grid-row: 1;
+}
+
+.dm-index-writing .wp-block-post {
+	grid-template-columns: clamp(3rem, 5.5vw, 5.5rem) minmax(0, 1fr) auto;
+	gap: 0.4rem 1.25rem;
+	padding: 0.34rem 0;
+}
+
+.dm-index-projects .wp-block-post {
+	grid-template-columns: clamp(3rem, 5.5vw, 5.5rem) minmax(11rem, 24vw) minmax(0, 1fr) auto;
+	gap: 0.4rem 1.5rem;
+	padding: 0.3rem 0;
+}
+
+.dm-index-writing .wp-block-post:hover,
+.dm-index-projects .wp-block-post:hover {
+	background-color: var(--dm-row-hover);
+}
+
+.dm-row-num {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.88rem, 1.15vw, 1.1875rem);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+	color: var(--wp--preset--color--ink);
+	grid-column: 1;
+}
+
+.dm-dark .dm-row-num {
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-index-writing .wp-block-post-title,
+.dm-index-projects .wp-block-post-title {
+	margin: 0;
+	font-size: clamp(1rem, 1.35vw, 1.375rem);
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	grid-column: 2;
+}
+
+.dm-index-writing .wp-block-post-title a,
+.dm-index-projects .wp-block-post-title a {
+	text-decoration: none;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-index-writing .wp-block-post-title a::after,
+.dm-index-projects .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+
+/* Highlight the lead writing row in the accent color, matching mockup #4 */
+.dm-index-writing .wp-block-post:first-child .wp-block-post-title a,
+.dm-index-writing .wp-block-post:first-child .dm-row-arrow {
+	color: var(--wp--preset--color--accent);
+}
+
+.dm-index-writing .wp-block-post:hover .wp-block-post-title a,
+.dm-index-writing .wp-block-post:hover .dm-row-arrow,
+.dm-index-projects .wp-block-post:hover .wp-block-post-title a,
+.dm-index-projects .wp-block-post:hover .dm-project-tag {
+	color: var(--wp--preset--color--accent);
+}
+
+.dm-index-writing .wp-block-post-date {
+	margin: 0;
+	grid-column: 3;
+	display: inline-flex;
+	align-items: baseline;
+	gap: clamp(1.5rem, 4vw, 4.5rem);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.88rem, 1.15vw, 1.1875rem);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+	color: var(--wp--preset--color--ink);
+	white-space: nowrap;
+}
+
+.dm-row-arrow {
+	font-size: clamp(1.05rem, 1.4vw, 1.45rem);
+	color: var(--wp--preset--color--ink);
+	transition: transform 0.15s ease, color 0.15s ease;
+	display: inline-block;
+}
+
+.dm-index-writing .wp-block-post:hover .dm-row-arrow {
+	transform: translateX(3px);
+}
+
+/* Building excerpt & right-aligned tag */
+.dm-index-projects .wp-block-post-excerpt {
+	margin: 0;
+	grid-column: 3;
+	font-size: clamp(1rem, 1.35vw, 1.375rem);
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-dark .dm-index-projects .wp-block-post-excerpt {
+	color: var(--wp--preset--color--muted);
+}
+
+.dm-index-projects .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+.dm-project-tag {
+	grid-column: 4;
+	justify-self: end;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.82rem, 1vw, 1.0625rem);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--ink);
+	white-space: nowrap;
+	transition: color 0.15s ease;
+}
+
+.dm-dark .dm-project-tag {
+	color: var(--wp--preset--color--faded);
+}
+
+/* 03 / ABOUT — 2 balanced prose columns + full-width experience rows */
+.dm-about-copy {
+	border-top: 1px solid var(--wp--preset--color--rule);
+	padding-top: clamp(1.15rem, 2vw, 1.75rem);
+	margin-block-start: 0 !important;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.25rem, 4vw, 4.5rem);
+	font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+	line-height: 1.6;
+	letter-spacing: -0.01em;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-about-copy p {
+	margin: 0 !important;
+	max-width: 58ch;
+}
+
+/* Compact 1-line-per-role experience table */
+.dm-experience {
+	list-style: none;
+	margin: clamp(1.5rem, 2.5vw, 2.25rem) 0 0 !important;
+	padding: 0;
+	border-top: 1px solid var(--wp--preset--color--rule);
+}
+
+.dm-experience li {
+	display: grid;
+	grid-template-columns: clamp(6.5rem, 9.5vw, 8.5rem) minmax(9rem, 13vw) minmax(13rem, 23vw) minmax(0, 1fr);
+	gap: 0.35rem 1.25rem;
+	align-items: baseline;
+	padding: 0.48rem 0;
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+}
+
+.dm-exp-years {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.82rem, 0.98vw, 0.95rem);
+	font-variant-numeric: tabular-nums;
+	color: var(--wp--preset--color--faded);
+	white-space: nowrap;
+}
+
+.dm-exp-org {
+	font-size: clamp(1rem, 1.2vw, 1.2rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-exp-title {
+	font-size: clamp(0.92rem, 1.08vw, 1.08rem);
+	letter-spacing: -0.015em;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-exp-role {
+	font-size: clamp(0.92rem, 1.08vw, 1.08rem);
+	letter-spacing: -0.015em;
+	color: var(--wp--preset--color--muted);
+}
+
+/* Single post — A + D: Monumental Split Poster + Swiss Marginalia */
+.dm-poster-head {
+	display: grid;
+	grid-template-columns: clamp(12.5rem, 21vw, 20rem) minmax(0, 1fr);
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+}
+
+.dm-poster-head > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.dm-poster-head-left {
+	padding: clamp(1.25rem, 2.2vw, 2rem) clamp(1.25rem, 2.2vw, 2rem) clamp(1.25rem, 2.2vw, 2rem) 0;
+	border-right: 1px solid var(--wp--preset--color--rule);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.dm-issue-block {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.dm-issue-label {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.8rem, 0.95vw, 0.9375rem);
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-issue-num {
+	font-size: clamp(4.75rem, 10.5vw, 9.5rem);
+	font-weight: 800;
+	line-height: 0.84;
+	letter-spacing: -0.055em;
+	color: var(--wp--preset--color--accent);
+	font-variant-numeric: tabular-nums;
+}
+
+.dm-poster-head-right {
+	padding: clamp(1.5rem, 2.6vw, 2.5rem) 0 clamp(1.5rem, 2.6vw, 2.5rem) clamp(1.75rem, 3vw, 3rem);
+	display: flex;
+	align-items: center;
+}
+
+.dm-poster-head-right h1 {
+	font-size: clamp(2.25rem, 5.2vw, 5.25rem);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+	max-width: 16ch;
+	margin: 0;
+}
+
+/* 3-column Swiss crosshair body (2 columns when no marginalia) */
+.dm-poster-body {
+	display: grid;
+	grid-template-columns: clamp(12.5rem, 21vw, 20rem) minmax(0, 1fr);
+	align-items: stretch;
+}
+
+.dm-poster-body.has-marginalia {
+	grid-template-columns: clamp(12.5rem, 21vw, 20rem) minmax(0, 1fr) clamp(13rem, 21vw, 19rem);
+}
+
+.dm-poster-body > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.dm-poster-rail {
+	border-right: 1px solid var(--wp--preset--color--rule);
+	padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.2vw, 2rem) 2rem 0;
+}
+
+.dm-specs {
+	position: sticky;
+	top: 1.75rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.78rem, 0.92vw, 0.9rem);
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+}
+
+.dm-spec-row {
+	display: flex;
+	align-items: baseline;
+	gap: 0.45em;
+	padding: 0.65rem 0;
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-spec-row:first-child {
+	padding-top: 0;
+}
+
+.dm-spec-k,
+.dm-spec-sep {
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-spec-back {
+	border-bottom: none;
+	padding-top: 0.85rem;
+}
+
+.dm-spec-back a {
+	text-decoration: none;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-spec-back a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.dm-poster-body .dm-article-body {
+	padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.75rem, 3vw, 3rem) 2rem;
+	max-width: calc(64ch + clamp(3.5rem, 6vw, 6rem));
+}
+
+/* Bold opening lead paragraph */
+.dm-article-body > .wp-block-post-content > p:first-child {
+	font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+	font-weight: 700;
+	line-height: 1.32;
+	letter-spacing: -0.02em;
+	margin-top: 0;
+	margin-bottom: 1.5rem;
+}
+
+/* Framed PR / example blockquote box matching the A+D mockup */
+.dm-article-body .wp-block-quote {
+	background: var(--dm-surface);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-left: 4px solid var(--wp--preset--color--accent);
+	padding: 1.35rem 1.6rem;
+	margin: 1.75rem 0;
+	font-style: normal;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-article-body .wp-block-quote > *:first-child {
+	margin-top: 0;
+}
+
+.dm-article-body .wp-block-quote > *:last-child {
+	margin-bottom: 0;
+}
+
+/* Footnote superscripts */
+.dm-article-body sup[data-fn] a {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.78em;
+	font-weight: 500;
+	color: var(--wp--preset--color--accent);
+	text-decoration: none;
+	padding-left: 0.15em;
+}
+
+/* Right marginalia rail */
+.dm-marginalia {
+	position: relative;
+	border-left: 1px solid var(--wp--preset--color--rule);
+	margin: clamp(1.5rem, 2.5vw, 2.25rem) 0 2rem;
+	padding-left: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.dm-margin-note {
+	position: absolute;
+	left: clamp(1.25rem, 2vw, 1.75rem);
+	right: 0;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.8rem;
+	line-height: 1.55;
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-margin-num {
+	color: var(--wp--preset--color--accent);
+	font-weight: 500;
+}
+
+/* Standalone sidenote paragraph fallback on mobile */
+p.is-style-sidenote {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.85rem;
+	line-height: 1.55;
+	color: var(--wp--preset--color--faded);
+	border-left: 2px solid var(--wp--preset--color--accent);
+	padding-left: 1rem;
+}
+
+/* Standard page header & grid (used by /about/) */
+.dm-article-meta-bar {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 0;
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.8rem, 0.95vw, 0.9375rem);
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+}
+
+.dm-article-meta-bar > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.dm-back-link {
+	margin: 0;
+}
+
+.dm-back-link a {
+	text-decoration: none;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-back-link a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.dm-article-header {
+	padding: clamp(1.75rem, 3.8vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.75rem);
+	border-bottom: 1px solid var(--wp--preset--color--rule);
+}
+
+.dm-article-header > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.dm-article-header h1 {
+	font-size: clamp(2.25rem, 5.2vw, 5.25rem);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+	max-width: 18ch;
+	margin: 0;
+}
+
+.dm-article-grid {
+	display: grid;
+	grid-template-columns: clamp(12.5rem, 21vw, 20rem) minmax(0, 66ch);
+	gap: clamp(1.5rem, 3vw, 3rem);
+	padding-top: clamp(1.75rem, 3vw, 2.75rem);
+	align-items: start;
+}
+
+.dm-article-grid > * {
+	margin-block-start: 0 !important;
+}
+
+.dm-article-rail {
+	position: sticky;
+	top: 2rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-article-rail > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0.35rem !important;
+}
+
+.dm-rail-label {
+	color: var(--wp--preset--color--ink);
+	font-weight: 500;
+	margin: 0;
+}
+
+.dm-rail-note {
+	margin: 0;
+}
+
+.dm-article-body {
+	font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
+	line-height: 1.72;
+	color: var(--wp--preset--color--ink);
+}
+
+.dm-article-body > .wp-block-post-content > *:first-child {
+	margin-top: 0;
+}
+
+.dm-article-body h2 {
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.12;
+	margin-top: 2.75rem;
+	margin-bottom: 0.85rem;
+}
+
+.dm-article-body h3 {
+	font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin-top: 2rem;
+	margin-bottom: 0.65rem;
+}
+
+.dm-post-nav:not(:has(a)) {
+	display: none;
+}
+
+.dm-post-nav {
+	margin-top: 0;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--wp--preset--color--rule);
+	display: flex;
+	justify-content: space-between;
+	gap: 1.5rem;
+	font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+	font-weight: 500;
+	letter-spacing: -0.015em;
+}
+
+.dm-post-nav > * {
+	margin-block-start: 0 !important;
+}
+
+.dm-post-nav a {
+	text-decoration: none;
+}
+
+/* Code blocks */
+.wp-block-code {
+	background: var(--dm-surface);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 3px;
+	padding: 1rem 1.25rem;
+	overflow-x: auto;
+}
+
+:not(pre) > code {
+	background: var(--dm-surface);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 3px;
+	padding: 0.08em 0.35em;
+	font-size: 0.88em;
+}
+
+figcaption {
+	color: var(--wp--preset--color--faded);
+	font-size: var(--wp--preset--font-size--x-small);
+	text-align: left;
+	margin-top: 0.5rem;
+}
+
+/* Minimal architectural footer */
+.dm-footer {
+	margin-top: 0;
+	padding: 0 0 1.75rem;
+}
+
+.dm-footer-inner {
+	max-width: none;
+	margin: 0;
+	border-top: 1px solid var(--wp--preset--color--rule);
+	padding-top: 1rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: clamp(0.8rem, 0.95vw, 0.9375rem);
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-footer-inner > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.dm-footer-inner p {
+	margin: 0;
+}
+
+.dm-footer-inner a {
+	text-decoration: none;
+	color: var(--wp--preset--color--faded);
+}
+
+.dm-footer-inner a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+	.dm-poster-head,
+	.dm-poster-body,
+	.dm-poster-body.has-marginalia,
+	.dm-article-grid {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.dm-poster-head-left {
+		border-right: none;
+		padding: 1.25rem 0 0.5rem;
+	}
+
+	.dm-issue-block {
+		flex-direction: row;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.dm-issue-num {
+		font-size: 2rem;
+		line-height: 1;
+	}
+
+	.dm-poster-head-right {
+		padding: 0.25rem 0 1.5rem;
+	}
+
+	.dm-poster-rail {
+		border-right: none;
+		border-bottom: 1px solid var(--wp--preset--color--rule);
+		padding: 0.75rem 0;
+	}
+
+	.dm-specs {
+		position: static;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.dm-spec-row {
+		border-bottom: none;
+		padding: 0;
+	}
+
+	.dm-poster-body .dm-article-body {
+		padding: 1.5rem 0;
+	}
+
+	.dm-article-rail {
+		position: static;
+		display: none;
+	}
+
+	.dm-about-grid {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.dm-index-projects .wp-block-post {
+		grid-template-columns: 2.75rem minmax(9rem, 13rem) minmax(0, 1fr) auto;
+		gap: 0.5rem 1rem;
+	}
+}
+
+@media (max-width: 720px) {
+	.dm-topbar-inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+
+	.dm-nav-wrap {
+		width: 100%;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
+	}
+
+	.dm-index-writing .wp-block-post > *,
+	.dm-index-projects .wp-block-post > * {
+		grid-row: auto;
+	}
+
+	.dm-index-writing .wp-block-post {
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+		gap: 0.25rem 0.75rem;
+	}
+
+	.dm-index-writing .wp-block-post-date {
+		grid-column: 2;
+		font-size: 0.85rem;
+		color: var(--wp--preset--color--faded);
+		gap: 0.75rem;
+	}
+
+	.dm-index-projects .wp-block-post {
+		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+		gap: 0.2rem 0.75rem;
+	}
+
+	.dm-index-projects .wp-block-post-excerpt {
+		grid-column: 2 / -1;
+		grid-row: 2;
+		font-size: 0.92rem;
+	}
+
+	.dm-project-tag {
+		grid-column: 3;
+		grid-row: 1;
+	}
+
+	.dm-about-copy {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.dm-experience li {
+		grid-template-columns: 1fr;
+		gap: 0.15rem;
+		padding: 0.6rem 0;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	main,
-	.dm-infinity {
-		animation: none;
-	}
-
 	a,
-	.dm-note-reveal,
-	.dm-spiral.is-drawn path {
+	.dm-row-arrow {
 		transition: none;
-	}
-
-	.dm-spiral path {
-		stroke-dashoffset: 0;
 	}
 }

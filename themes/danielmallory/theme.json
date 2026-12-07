@@ -4,17 +4,18 @@
 	"settings": {
 		"appearanceTools": true,
 		"layout": {
-			"contentSize": "42rem",
-			"wideSize": "72rem"
+			"contentSize": "46rem",
+			"wideSize": "76rem"
 		},
 		"color": {
 			"defaultPalettes": false,
 			"palette": [
-				{ "slug": "paper", "name": "Paper", "color": "#FBFAF7" },
-				{ "slug": "ink", "name": "Ink", "color": "#1C1A17" },
-				{ "slug": "accent", "name": "Ocean", "color": "#006994" },
-				{ "slug": "muted", "name": "Muted Ink", "color": "#4A453E" },
-				{ "slug": "faded", "name": "Faded Ink", "color": "#6E675E" }
+				{ "slug": "paper", "name": "Paper", "color": "#FFFFFF" },
+				{ "slug": "ink", "name": "Ink", "color": "#000000" },
+				{ "slug": "accent", "name": "Electric Cobalt", "color": "#0044FF" },
+				{ "slug": "muted", "name": "Muted Ink", "color": "#262626" },
+				{ "slug": "faded", "name": "Faded Ink", "color": "#8C8C8C" },
+				{ "slug": "rule", "name": "Hairline Rule", "color": "#C4C4C4" }
 			]
 		},
 		"typography": {
@@ -23,36 +24,55 @@
 			"fontFamilies": [
 				{
 					"slug": "sans",
-					"name": "Hanken Grotesk",
-					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+					"name": "Switzer",
+					"fontFamily": "\"Switzer\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "Hanken Grotesk",
+							"fontFamily": "Switzer",
 							"fontStyle": "normal",
 							"fontWeight": "100 900",
-							"src": [ "file:./assets/fonts/hanken-grotesk-variable.woff2" ]
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/switzer-variable.woff2" ]
 						},
 						{
-							"fontFamily": "Hanken Grotesk",
+							"fontFamily": "Switzer",
 							"fontStyle": "italic",
 							"fontWeight": "100 900",
-							"src": [ "file:./assets/fonts/hanken-grotesk-italic-variable.woff2" ]
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/switzer-italic-variable.woff2" ]
 						}
 					]
 				},
 				{
 					"slug": "mono",
-					"name": "Monospace",
-					"fontFamily": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+					"name": "IBM Plex Mono",
+					"fontFamily": "\"IBM Plex Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+					"fontFace": [
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-mono-400.woff2" ]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-mono-500.woff2" ]
+						}
+					]
 				}
 			],
 			"fontSizes": [
-				{ "slug": "small", "size": "0.875rem", "fluid": false },
+				{ "slug": "x-small", "size": "0.8125rem", "fluid": false },
+				{ "slug": "small", "size": "0.9375rem", "fluid": false },
 				{ "slug": "medium-small", "size": "1.0625rem", "fluid": false },
-				{ "slug": "medium", "size": "1.1875rem", "fluid": false },
-				{ "slug": "large", "size": "1.375rem", "fluid": { "min": "1.25rem", "max": "1.4375rem" } },
-				{ "slug": "x-large", "size": "1.875rem", "fluid": { "min": "1.625rem", "max": "2rem" } },
-				{ "slug": "xx-large", "size": "2.75rem", "fluid": { "min": "2.125rem", "max": "3rem" } }
+				{ "slug": "medium", "size": "1.125rem", "fluid": false },
+				{ "slug": "large", "size": "1.375rem", "fluid": { "min": "1.1875rem", "max": "1.375rem" } },
+				{ "slug": "x-large", "size": "2rem", "fluid": { "min": "1.5rem", "max": "2.125rem" } },
+				{ "slug": "xx-large", "size": "4rem", "fluid": { "min": "2.125rem", "max": "4rem" } }
 			]
 		}
 	},
@@ -64,17 +84,21 @@
 		"typography": {
 			"fontFamily": "var:preset|font-family|sans",
 			"fontSize": "var:preset|font-size|medium",
-			"lineHeight": "1.65"
+			"lineHeight": "1.6"
 		},
 		"spacing": {
-			"blockGap": "1.5rem"
+			"blockGap": "1.5rem",
+			"padding": {
+				"left": "clamp(1rem, 1.8vw, 1.75rem)",
+				"right": "clamp(1rem, 1.8vw, 1.75rem)"
+			}
 		},
 		"elements": {
 			"heading": {
 				"typography": {
 					"fontWeight": "800",
-					"lineHeight": "1.15",
-					"letterSpacing": "-0.015em"
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.03em"
 				}
 			},
 			"link": {
@@ -94,7 +118,12 @@
 				"typography": { "fontSize": "var:preset|font-size|small" }
 			},
 			"core/site-title": {
-				"typography": { "fontWeight": "800", "letterSpacing": "-0.01em" },
+				"typography": {
+					"fontWeight": "700",
+					"fontSize": "var:preset|font-size|small",
+					"letterSpacing": "0.02em",
+					"textTransform": "uppercase"
+				},
 				"elements": {
 					"link": {
 						"typography": { "textDecoration": "none" }
@@ -104,7 +133,7 @@
 			"core/code": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|mono",
-					"fontSize": "0.9rem"
+					"fontSize": "0.875rem"
 				}
 			},
 			"core/quote": {
@@ -114,7 +143,7 @@
 				"border": {
 					"left": {
 						"color": "var:preset|color|accent",
-						"width": "3px",
+						"width": "2px",
 						"style": "solid"
 					}
 				},

@@ -1,15 +1,16 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"3.5rem","bottom":"1rem"},"blockGap":"1.25rem"}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:3.5rem;padding-bottom:1rem"><!-- wp:heading {"level":1,"fontSize":"x-large"} -->
-<h1 class="wp-block-heading has-x-large-font-size">Writing</h1>
+<!-- wp:group {"tagName":"main","className":"dm-shell","style":{"spacing":{"padding":{"top":"3rem","bottom":"1rem"}}},"layout":{"type":"default"}} -->
+<main class="wp-block-group dm-shell" style="padding-top:3rem;padding-bottom:1rem"><!-- wp:group {"className":"dm-section dm-index-writing","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-section dm-index-writing"><!-- wp:heading {"level":1,"className":"dm-section-label"} -->
+<h1 class="wp-block-heading dm-section-label">01 <span class="dm-section-slash">/</span> Writing</h1>
 <!-- /wp:heading -->
 
-<!-- wp:query {"query":{"perPage":10,"postType":"post","order":"desc","orderBy":"date"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"0.25rem"}}} -->
-<!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->
+<!-- wp:query {"query":{"perPage":20,"postType":"post","order":"desc","orderBy":"date"}} -->
+<div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"default"}} -->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
 
-<!-- wp:post-date /-->
+<!-- wp:post-date {"format":"Y.m.d"} /-->
 <!-- /wp:post-template -->
 
 <!-- wp:query-no-results -->
@@ -17,7 +18,8 @@
 <p class="has-faded-color has-text-color">Nothing here yet.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
-<!-- /wp:query --></main>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

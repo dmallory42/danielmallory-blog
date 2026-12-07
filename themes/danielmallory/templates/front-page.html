@@ -1,83 +1,76 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"3.5rem","bottom":"1rem"},"blockGap":"1.25rem"}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:3.5rem;padding-bottom:1rem"><!-- wp:heading {"level":1,"fontSize":"xx-large"} -->
-<h1 class="wp-block-heading has-xx-large-font-size">Hi, I&#8217;m Daniel<span class="has-accent-color has-text-color">.</span></h1>
+<!-- wp:group {"tagName":"main","className":"dm-shell","layout":{"type":"default"}} -->
+<main class="wp-block-group dm-shell"><!-- wp:group {"className":"dm-hero","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-hero"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Hi, I&#8217;m Dan. I work on WooPayments to help make selling online open to everyone.</h1>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"dm-section dm-index-writing","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-section dm-index-writing" id="writing"><!-- wp:heading {"level":2,"className":"dm-section-label"} -->
+<h2 class="wp-block-heading dm-section-label">01 <span class="dm-section-slash">/</span> Writing</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">I build cool stuff at Automattic. This is my corner of the internet.</p>
-<!-- /wp:paragraph -->
+<!-- wp:query {"query":{"perPage":10,"postType":"post","order":"desc","orderBy":"date"}} -->
+<div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"default"}} -->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
 
-<!-- wp:separator {"backgroundColor":"accent","style":{"spacing":{"margin":{"top":"2.5rem","bottom":"2.5rem"}}}} -->
-<hr class="wp-block-separator has-alpha-channel-opacity has-accent-background-color has-background" style="margin-top:2.5rem;margin-bottom:2.5rem"/>
-<!-- /wp:separator -->
-
-<!-- wp:heading {"level":2,"fontSize":"x-large"} -->
-<h2 class="wp-block-heading has-x-large-font-size">Writing</h2>
-<!-- /wp:heading -->
-
-<!-- wp:query {"query":{"perPage":5,"postType":"post","order":"desc","orderBy":"date"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"0.25rem"}}} -->
-<!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->
-
-<!-- wp:post-date /-->
+<!-- wp:post-date {"format":"Y.m.d"} /-->
 <!-- /wp:post-template -->
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph {"textColor":"faded"} -->
-<p class="has-faded-color has-text-color">Nothing here yet &#8212; first post coming soon.</p>
+<p class="has-faded-color has-text-color">No posts yet.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
-<!-- /wp:query -->
+<!-- /wp:query --></div>
+<!-- /wp:group -->
 
-<!-- wp:separator {"backgroundColor":"accent","style":{"spacing":{"margin":{"top":"2.5rem","bottom":"2.5rem"}}}} -->
-<hr class="wp-block-separator has-alpha-channel-opacity has-accent-background-color has-background" style="margin-top:2.5rem;margin-bottom:2.5rem"/>
-<!-- /wp:separator -->
-
-<!-- wp:heading {"level":2,"fontSize":"x-large"} -->
-<h2 class="wp-block-heading has-x-large-font-size">Building</h2>
+<!-- wp:group {"className":"dm-section dm-index-projects","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-section dm-index-projects" id="projects"><!-- wp:heading {"level":2,"className":"dm-section-label"} -->
+<h2 class="wp-block-heading dm-section-label">02 <span class="dm-section-slash">/</span> Building</h2>
 <!-- /wp:heading -->
 
 <!-- wp:query {"query":{"perPage":12,"postType":"project","order":"desc","orderBy":"date"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"2.25rem"}},"layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:post-title {"fontSize":"large"} /-->
+<div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"default"}} -->
+<!-- wp:post-title {"level":3} /-->
 
-<!-- wp:post-excerpt {"textColor":"faded","fontSize":"medium-small"} /--></div>
-<!-- /wp:group -->
+<!-- wp:post-excerpt /-->
 <!-- /wp:post-template -->
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph {"textColor":"faded"} -->
-<p class="has-faded-color has-text-color">A shelf for projects &#8212; coming soon.</p>
+<p class="has-faded-color has-text-color">No projects yet.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
-<!-- /wp:query -->
+<!-- /wp:query --></div>
+<!-- /wp:group -->
 
-<!-- wp:separator {"backgroundColor":"accent","style":{"spacing":{"margin":{"top":"2.5rem","bottom":"2.5rem"}}}} -->
-<hr class="wp-block-separator has-alpha-channel-opacity has-accent-background-color has-background" style="margin-top:2.5rem;margin-bottom:2.5rem"/>
-<!-- /wp:separator -->
-
-<!-- wp:heading {"level":2,"fontSize":"x-large"} -->
-<h2 class="wp-block-heading has-x-large-font-size">Listening</h2>
+<!-- wp:group {"className":"dm-section dm-index-about","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-section dm-index-about" id="about"><!-- wp:heading {"level":2,"className":"dm-section-label"} -->
+<h2 class="wp-block-heading dm-section-label">03 <span class="dm-section-slash">/</span> About</h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"query":{"perPage":6,"postType":"album","order":"desc","orderBy":"date"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"1.75rem"}},"layout":{"type":"grid","columnCount":3}} -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:post-featured-image {"aspectRatio":"1"} /-->
-
-<!-- wp:post-title {"fontSize":"medium-small"} /--></div>
-<!-- /wp:group -->
-<!-- /wp:post-template -->
-
-<!-- wp:query-no-results -->
-<!-- wp:paragraph {"textColor":"faded"} -->
-<p class="has-faded-color has-text-color">Nothing on the shelf yet.</p>
+<!-- wp:group {"className":"dm-about-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group dm-about-copy"><!-- wp:paragraph -->
+<p>I&#8217;m Dan, a software engineer based in Swansea, Wales. Since 2020 I&#8217;ve worked at Automattic on WooPayments, mostly building payment infrastructure, fixing bugs, and working on performance and developer tooling. Before that I graduated with an MEng in Computing from Swansea University in 2014 and worked across health data, ad tech, and broadcasting.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:query-no-results --></div>
-<!-- /wp:query --></main>
+
+<!-- wp:paragraph -->
+<p>Outside of work, I play a few instruments, primarily guitar. I play guitar in <a href="https://swanhill.bandcamp.com/" target="_blank" rel="noopener">Swan Hill</a> and release solo music as <a href="https://amnesiacs.bandcamp.com" target="_blank" rel="noopener">Amnesiacs</a>. I also read, travel, and follow football.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<ul class="dm-experience" aria-label="Experience">
+	<li><span class="dm-exp-years">2020–NOW</span><span class="dm-exp-org">Automattic</span><span class="dm-exp-title">Code Wrangler</span><span class="dm-exp-role">Payment infrastructure and tooling on WooPayments.</span></li>
+	<li><span class="dm-exp-years">2018–2020</span><span class="dm-exp-org">SAIL Databank</span><span class="dm-exp-title">Senior Software Engineer / Data Scientist</span><span class="dm-exp-role">Backend systems and health-data tooling at Swansea University.</span></li>
+	<li><span class="dm-exp-years">2015–2018</span><span class="dm-exp-org">AdsDax</span><span class="dm-exp-title">Software Engineer</span><span class="dm-exp-role">Backend PHP and high-volume analytics APIs.</span></li>
+	<li><span class="dm-exp-years">2014–2015</span><span class="dm-exp-org">Quicklink</span><span class="dm-exp-title">Software Engineer</span><span class="dm-exp-role">Web and desktop software for broadcasting.</span></li>
+</ul>
+<!-- /wp:html --></div>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
