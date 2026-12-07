@@ -153,7 +153,7 @@ add_action(
 	1
 );
 
-// Favicon: the spiral. SVG for modern browsers, PNG fallbacks for the rest.
+// Favicon: SVG for modern browsers, PNG fallbacks for the rest.
 add_action(
 	'wp_head',
 	function () {
