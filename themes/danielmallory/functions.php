@@ -6,12 +6,13 @@
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style(
-			'danielmallory-style',
-			get_stylesheet_uri(),
-			array(),
-			wp_get_theme()->get( 'Version' )
-		);
+		// Inline style.css to avoid a render-blocking stylesheet round-trip.
+		$css_path = get_stylesheet_directory() . '/style.css';
+		if ( is_readable( $css_path ) ) {
+			wp_register_style( 'danielmallory-style', false, array(), wp_get_theme()->get( 'Version' ) );
+			wp_enqueue_style( 'danielmallory-style' );
+			wp_add_inline_style( 'danielmallory-style', file_get_contents( $css_path ) );
+		}
 
 		wp_register_script( 'danielmallory-theme', false, array(), false, true );
 		wp_enqueue_script( 'danielmallory-theme' );
@@ -76,17 +77,66 @@ add_action(
 
 // Disable Jetpack Carousel completely (runs at init, before is_front_page() exists).
 add_filter( 'jp_carousel_maybe_disable', '__return_true' );
+add_filter( 'wpl_is_likes_visible', '__return_false' );
 
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( is_front_page() ) {
-			wp_dequeue_style( 'gravatar-enhanced-patterns-view' );
-			wp_dequeue_script( 'tiled-gallery' );
-			wp_dequeue_style( 'tiled-gallery' );
-		}
+		wp_dequeue_style( 'gravatar-enhanced-patterns-view' );
+		wp_dequeue_style( 'jetpack_likes' );
+		wp_dequeue_script( 'tiled-gallery' );
+		wp_dequeue_style( 'tiled-gallery' );
 	},
 	100
+);
+
+// Preload primary fonts so Switzer and IBM Plex Mono paint without a discovery waterfall.
+add_action(
+	'wp_head',
+	function () {
+		$fonts = array(
+			'assets/fonts/switzer-variable.woff2',
+			'assets/fonts/ibm-plex-mono-400.woff2',
+		);
+		foreach ( $fonts as $font ) {
+			printf(
+				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+				esc_url( get_theme_file_uri( $font ) )
+			);
+		}
+	},
+	2
+);
+
+// Drop unused third-party dns-prefetch / preconnect hints.
+add_filter(
+	'wp_resource_hints',
+	function ( $urls ) {
+		$drop = array(
+			'gravatar.com',
+			'i0.wp.com',
+			'c0.wp.com',
+			'widgets.wp.com',
+			'jetpack.wordpress.com',
+			'public-api.wordpress.com',
+		);
+
+		return array_values(
+			array_filter(
+				$urls,
+				function ( $url ) use ( $drop ) {
+					$href = is_array( $url ) ? ( $url['href'] ?? '' ) : (string) $url;
+					foreach ( $drop as $domain ) {
+						if ( false !== strpos( $href, $domain ) ) {
+							return false;
+						}
+					}
+					return true;
+				}
+			)
+		);
+	},
+	99
 );
 
 // Modern browsers render emoji natively.

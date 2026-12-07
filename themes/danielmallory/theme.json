@@ -9,6 +9,10 @@
 		},
 		"color": {
 			"defaultPalettes": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"gradients": [],
+			"duotone": [],
 			"palette": [
 				{ "slug": "paper", "name": "Paper", "color": "#FFFFFF" },
 				{ "slug": "ink", "name": "Ink", "color": "#000000" },
